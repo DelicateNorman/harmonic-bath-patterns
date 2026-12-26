@@ -1,0 +1,8 @@
+Checked 3 potential vectors covering 2048 cells and 1024 edges per cell.
+Switch at [0.94328379892982492 +/- 4.39e-18] derivative on two central cells [0.049 +/- 6.19e-4]
+30 finite rings matched discrete modes and 30 doubled rings matched continuum estimates within 1e-12.
+Independent quadrature at the rounded switch gave |B-A| below 3e-19.
+Rejected 94 malformed, incomplete or corrupted certificates.
+All local mismatches checked by direct sign products.
+Quadratic and quartic mixed coefficients checked symbolically.
+Direct parity identities checked on 8190 cyclic bond words.

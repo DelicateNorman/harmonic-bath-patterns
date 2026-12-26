@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\renewcommand{\sfdefault}{cmss}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Choosing temperatures on a harmonic chain},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\fontfamily{cmss}\selectfont\small\color{green}STATISTICAL MECHANICS \quad / \quad HEAT FLOW}
+\fancyhead[R]{\fontfamily{cmss}\selectfont\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\fontfamily{cmss}\selectfont\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\begin{document}
+{\huge\bfseries\color{ink}Choosing temperatures on a harmonic chain\par}
+{\large\color{green}Can a longer pattern outperform alternating baths and adjacent pairs?\par}
+Xinglang Zhang \quad Independent Researcher\hfill Zhiqing Cui \quad HKUST
+
+\subt{1 \quad Competing paths for heat flow}
+Consider a classical chain of unit masses. Each has a pinning spring of stiffness $\kappa>0$. Springs of stiffness $a>0$ couple nearest neighbors and springs of stiffness $b\ge0$ couple second neighbors. At every site attach an independent Langevin bath with the same friction $\gamma>0$. Its temperature is either $T_H$ or $T_C$, where $T_H>T_C>0$. Set Boltzmann's constant to one.
+
+Choose any periodic word $\sigma$ on $\{+,-\}$, with $+$ denoting hot. Repeat it on a periodic ring of length $N$ and take the number of repetitions to infinity. The dynamics is
+\begin{align*}
+ \dd x_j&=v_j\dd t,\\
+ \dd v_j&= \left[-\kappa x_j+a(x_{j+1}+x_{j-1}-2x_j)
+   +b(x_{j+2}+x_{j-2}-2x_j)-\gamma v_j\right]\dd t
+   +\sqrt{2\gamma T_j}\dd W_j.
+\end{align*}
+The $W_j$ are independent standard Brownian motions. With steady-state expectations, define the hot-bath power per lattice site in units of $\gamma(T_H-T_C)$ by
+\[
+ J(\sigma)=\lim_{N\to\infty}
+ \frac{\sum_{j:\sigma_j=+}\big(T_H-\E v_j^2\big)}{N(T_H-T_C)}.
+\]
+There is no constraint on the hot fraction. Write $A=J(+-)$ and $B=J(++--)$.
+
+\textbf{Open question.} For all the stated spring and friction parameters and every periodic temperature word, is
+\[
+ \boxed{J(\sigma)\le\max(A,B)\ ?}
+\]
+
+\subt{Results for review}
+For fixed $\kappa,\gamma$ we prove the bound when $a+b$ is sufficiently small, with a single switch as $b/(a+b)$ increases. We also give a computer-assisted proof over $0\le b\le2$ for $\kappa=a=\gamma=1$. In this case the switch is at $b=0.94328379892982492$ within $5\times10^{-18}$. Both arguments cover arbitrary periods.
+\page{2 \quad The temperature response}
+Use angle averages $\av{\cdot}$ with normalized measure $\dd k/(2\pi)$, or its product for two angles. Put
+\[
+ X(k)=\kappa+2a(1-\cos k)+2b(1-\cos 2k),\qquad
+ H(k,l)=\frac{2\gamma^2(X+Y)}{(X-Y)^2+2\gamma^2(X+Y)}
+\]
+where $X=X(k)$ and $Y=X(l)$. The position and velocity modes are damped oscillators with positive squared frequencies $X(k)$, so the finite ring has a unique stationary Gaussian law.
+
+This response is related to the covariance method of \cite{BLL} and the multi-bath transmission formula in \cite{KAS}. For two modes $k,l$ in unitary Fourier coordinates write $Q,R,P$ for their position-position, velocity-position and velocity-velocity covariances with the second entry conjugated. The position-velocity covariance is $-R$. Stationarity gives
+\[
+ P=(X+Y)Q/2,\quad 2\gamma R=(Y-X)Q,\quad
+ 2\gamma P=(X-Y)R+2\gamma\widehat T(k-l)
+\]
+where $\widehat T(q)=N^{-1}\sum_j T_j\ee^{-\ii qj}$. Hence $P=H(k,l)\widehat T(k-l)$.
+
+For each frequency $q$ of the fixed bath pattern, the multiplier carrying temperatures to mean squared velocities is the average of $H(k,k+q)$ over ring modes. As the number of copies tends to infinity it converges to
+\[
+ h(q)=\av{H(k,k+q)}_k,\qquad
+ h(q)=K_0+2\sum_{n\ge1}K_n\cos(nq),\qquad
+ K_n=\av{H(k,l)\cos(nk)\cos(nl)}_{k,l}.
+\]
+The last identity uses evenness in the two variables separately. The Fourier series decays exponentially by analyticity on a strip, using strict positivity of the denominator on the compact real torus.
+
+Every $K_n$ is nonnegative. On the finite ring, the response coefficient at distance $n$ equals the variance at that site when only the bath at the origin supplies noise at unit temperature. This follows from linearity, allowing zero input elsewhere. By Fourier inversion these coefficients are the two-angle Riemann sums for $K_n$. Also $h(0)=1$, so the kernel has total mass one.
+
+The input from bath $j$ is $\gamma(T_j-\E v_j^2)$ by It\^o's formula. Summing only over hot sites and combining both signs of each displacement gives
+\[
+ J(\sigma)=\sum_{n\ge1}K_n D_n,\qquad
+ D_n=\Pr(\sigma_i\ne\sigma_{i+n}) \tag{1}
+\]
+for a uniformly random starting index $i$ in the word.
+\page{3 \quad Comparing words by their first two bonds}
+In the alternating word, $D_n$ is one for odd $n$ and zero otherwise. In the paired word it is $1/2$ for odd $n$, one at $n\equiv2\bmod4$ and zero at multiples of four. From (1) and $h(0)=1$ we obtain
+\[
+ A=\frac{1-h(\pi)}4,\qquad B=\frac{1-h(\pi/2)}4,\qquad
+ M_2:=\sum_{n\ge1} n^2 K_n=\left\langle\frac{X'(k)^2}{4\gamma^2 X(k)}\right\rangle_k .
+\]
+The moment follows by expanding $h(q)$ at zero.
+
+Put $e_i=\mathbf1_{\{\sigma_i=\sigma_{i+1}\}}$. The mismatch $d_n(i)$ from site $i$ to $i+n$ is the parity of $n+\sum_{j=0}^{n-1} e_{i+j}$. Form a reference $d_n^*(i)$ by repeating just $e_i,e_{i+1}$ in this formula. Up through $n=2$ the two agree exactly.
+
+Write $w_{00},w_{11},w_{\rm mix}$ for frequencies of the pairs $00,11$ and mixed pairs. The average reference score is
+\[
+ \sum_{n\ge1} K_n\,\E d_n^*(i)=w_{00}A+w_{\rm mix}B
+\]
+because $01$ and $10$ occur equally often around the word. The reference associated to $11$ has no mismatches. Define
+\[
+ z=\Pr(e_i=1,e_{i+2}=0)=\tfrac12\Pr(e_i\ne e_{i+2}).
+\]
+A union bound over $n-2$ positions implies
+\[
+ \E|d_n-d_n^*|\le2(n-2)z\qquad(n\ge3). \tag{2}
+\]
+For $n=3$ one can keep the sign. Put $p=\E e_i$, $t=w_{11}$, $u=\Pr(e_i=e_{i+1}=e_{i+2}=1)$. Then
+\[
+ D_3=1-3p+4t+2(p-z)-4u,\qquad \E d_3^*=1-p.
+\]
+This follows by expanding the parity of three bits. Thus with $T=\sum_{n\ge4}(n-2)K_n$ and $M=\max(A,B)$,
+\[
+ M-J\ge w_{00}(M-A)+w_{\rm mix}(M-B)
+          +(M-4K_3)t+2(K_3-T)z. \tag{3}
+\]
+Both $z\le w_{\rm mix}$ and $z\le w_{00}+t$ hold since the possible triples for $z$ are $100,110$. Each contains one mixed bond pair and one equal bond pair.
+\page{4 \quad Weak springs at fixed pinning and friction}
+Let $s=a+b$ and $\alpha=b/s$. For fixed $\kappa,\gamma>0$ we claim the bound of Section 1 holds for all sufficiently small $s>0$, uniformly over $0\le\alpha\le1$, allowing also $a=0$ here.
+
+Writing $X=\kappa+U$, $Y=\kappa+V$, expand $H$ as a power series in $U,V$. The coefficients of $UV$ and $U^2V^2$ are respectively
+\[
+ \frac1{2\gamma^2\kappa},\qquad
+ c=\frac1{8\gamma^2\kappa^3}+\frac3{8\gamma^4\kappa^2}.
+\]
+Indeed $H=1/(1+Z)$ with $Z=(U-V)^2/[2\gamma^2(2\kappa+U+V)]$. Extracting equal and opposite Fourier indices in $k,l$ gives
+\begin{align*}
+ K_1&=a^2/(2\gamma^2\kappa)+O(s^3),&
+ K_2&=b^2/(2\gamma^2\kappa)+O(s^3),\\
+ K_3&=4ca^2b^2+O(s^5),&
+ K_4&=cb^4+O(s^5),\qquad T=2K_4+O(s^6).
+\end{align*}
+To reach an index $3$ or $4$ needs two factors on each side, with coefficients $2ab,b^2$ in $U^2$. Indices beyond four require at least six factors overall. The weighted remainder in the tail follows since the series in $s$ converges uniformly on a fixed complex angular strip for small $s$, also on a fixed complex neighborhood of $\alpha\in[0,1]$. Contour shifting gives exponential Fourier decay for each Taylor remainder, and differentiation in $\alpha$ preserves its order by Cauchy's formula.
+
+It follows that
+\[
+ A-B=\frac{s^2}{4\gamma^2\kappa}\big((1-\alpha)^2-2\alpha^2\big)+O(s^3).
+\]
+This is strictly decreasing in $\alpha$ for small $s$ with one sign change, tending in location to $\sqrt2-1$. In a fixed small neighborhood of that point $K_3>T$ by the quartic terms. Also $M$ is uniformly bounded below by a positive multiple of $s^2$. Thus (3) proves the bound there.
+
+Outside this neighborhood $|A-B|$ is bounded below by a positive multiple of $s^2$. If $A>B$, use $z\le w_{\rm mix}$ to absorb any negative last term of (3). If $B>A$, use $z\le w_{00}+t$ instead. This proves the claim. In all cases equality requires $t=z=0$, hence a period-two bond sequence with no $11$, giving just the winning pattern or both at the switch.
+\page{5 \quad A certificate for all periods}
+For the rest of the note take $\kappa=a=\gamma=1$ and $0\le b\le2$. We prove the bound with $m=10$ and integer potentials on a graph of $2^{m-1}$ vertices. No bound on the period of a proposed bath pattern is used.
+
+For each binary string $w=(e_0,\ldots,e_{m-1})$, let $d_n,d_n^*$ be the mismatches in Section 3 starting at index zero for $n\le m$. Let $c(w)$ be $A$ on prefix $00$, zero on $11$, and $B$ on a mixed prefix. Write $y(w)=\mathbf1_{\{e_0\ne e_2\}}$. Define
+\begin{align*}
+ L_m&=\frac{m-1}{(m+1)^2}\left(M_2-\sum_{n=1}^{m} n^2 K_n\right),\\
+ g_b(w)&=\sum_{n=3}^{m} K_n(d_n-d_n^*)+L_m y(w)+c(w)-M.
+\end{align*}
+Since $(n-2)/n^2$ decreases beyond four and the $K_n$ are nonnegative, $L_m$ bounds $\sum_{n>m}(n-2)K_n$ from above. By (2) and the average reference score,
+\[
+ J(\sigma)-M\le \E_i g_b(e_i,\ldots,e_{i+m-1}).
+\]
+
+\subt{The finite inequalities}
+The prefix and suffix of length $m-1$ are denoted $w^-,w^+$. Read each as a binary index with the first bit most significant. Put $Q=2^{18}$. We certify
+\[
+ Q g_b(w)+y(w)+\mathbf1_{\{e_0=e_1=1\}}
+           \le V(w^-)-V(w^+) \tag{4}
+\]
+for all $2^{10}$ strings. The file \texttt{cover.json} gives three vectors $V$ of 512 integers for $[0,1]$, $[1,3/2]$ and $[3/2,2]$ respectively. They can be found by iterating upper bounds on path scores, but only the inequalities are used in the proof.
+
+Averaging the right side along any cyclic word gives zero. Thus $J\le M-(2z+t)/Q$, and only the two candidate patterns can attain $M$ up to shifts and repetitions. We detail how \texttt{verify.py} checks (4) using rigorous quadrature, integer bounds and interpolation between parameter samples.
+\page{6 \quad Angular quadrature bounds}
+Use $N=256$ equally spaced angles starting at zero for each integral defining $K_1,\ldots,K_{10}, A,B,M_2$. In this and the following sections $N$ denotes quadrature order. For a periodic function analytic and bounded by $C$ on $|\Im k|\le d$, the mean over this grid differs from the integral average by at most
+\[
+ \frac{2C}{\ee^{dN}-1}.
+\]
+Indeed the Fourier coefficients have bounds $C\exp(-d|j|)$ by shifting contours, and only nonzero multiples of $N$ contribute to the error.
+
+\subt{A common strip}
+Take $d=0.08$. For all real $b$ in our parameter interval, including when one or both angles are shifted within this strip,
+\begin{align*}
+ \Re X&\ge 1-2(\cosh d-1)-4(\cosh(2d)-1)>0.94,\\
+ |\Im X|&\le 2\sinh d+4\sinh(2d)<0.81,\qquad |X|<14,\\
+ |X'|&\le 2\cosh d+8\cosh(2d)<11 .
+\end{align*}
+The denominator $Z=(X-Y)^2+2(X+Y)$ has real part at least $4(0.94)-4(0.81)^2>1$. Hence $|H|\le56$ and $|X'^2/(4X)|<33$.
+
+For the double integral apply the rule one angle at a time, with the other real. The integrand in each step has modulus below $100$ using $|\cos(nk)|\le\cosh(0.8)$ on the shifted angle. Thus the total error is bounded by $400/(\ee^{20.48}-1)<10^{-6}$. For the single integrals for $A,B$ both arguments of $H$ shift together. The same error bound holds for these averages and for $M_2$.
+
+\subt{Higher order for the crossing}
+In \texttt{switch.py} we also integrate $B-A$ and its derivative in $b$. On the common strip, $|\partial_b X|,|\partial_b Y|<5$, $|\partial_b Z|\le 2\cdot28\cdot10+20=580$, so $|\partial_b H|<40000$. The $1024$-point rule for the difference of the scores or their derivatives has error below $10^{-28}$, since $80000/(\ee^{81.92}-1)<10^{-28}$. These larger rules use ball arithmetic.
+\page{7 \quad Integer enclosures at parameter samples}
+Take $b=i/G$ with $G=1024$, $0\le i\le2G$. Store approximations as integers in units of $1/Q$, $Q=2^{18}$. Each angular cosine is rounded with error strictly below $1/(2Q)$, checked by Arb. Sines use index shifts. Sections 7--8 give all error bounds in these units unless explicitly stated otherwise.
+
+For $X=3-2\cos k+2b(1-\cos 2k)$ and $X'=2\sin k+4b\sin2k$ use integer division rounding down in the terms involving $b$. Their respective errors are at most $4$ and $6$ units. Both true and computed quantities satisfy $1\le X\le13$ and $|X'|\le10$ after rescaling to physical values.
+
+\subt{Real sensitivity}
+Write $S=X+Y$, $D=X-Y$, $Z=D^2+2S$ on the real grid. Then
+\[
+ |\partial_X H|,\ |\partial_Y H|\le
+ \frac{2D^2}{Z^2}+\frac{4S|D|}{Z^2}
+ \le\frac{1}{4S}+\frac{1}{\sqrt{2S}}\le\frac58 .
+\]
+The two floors of the computation of $X$ and $Y$ have already been included above. With a further floor for $H$ the total error in an entry is at most $6$ units. Taking the indicated average for $A,B$ with division by four and one final floor costs at most $2.5$ units. For $M_2$, the absolute sensitivities to $X,X'$ are at most $25,5$ respectively, so the pointwise floor and final average floor give at most $25\cdot4+5\cdot6+2=132$ units.
+
+\subt{Double averages}
+For $K_n$ the rounded trigonometric factors add at most one unit to the error of six. The code folds both even angular grids, giving endpoint weights one and interior weights two. It forms a weighted cosine matrix $C$ at scale $Q$ and the response matrix $H_{\rm int}$ at the same scale. The required diagonal products use
+\[
+ \left\lfloor\frac{\displaystyle\sum_j
+ \lfloor (C H_{\rm int})_{nj}/Q\rfloor\, C_{nj}}{N^2 Q}\right\rfloor.
+\]
+The inner floors contribute at most $1/N$ unit since each row of $C$ has absolute sum at most $NQ$. The outer floor adds at most one unit. Including the quadrature error of less than $0.263$ unit from Section 6, the node errors for $K_n,A$ or $B$, and $M_2$ are respectively bounded by $9,3,133$ units.
+\page{8 \quad Covering the continuum}
+On real angles let dots denote derivatives in $b$. We have $0\le\dot X,\dot Y\le4$, $|\dot D|\le4$ and $|\dot S|\le8$. Consequently
+\[
+ \frac{|\dot Z|}{Z}\le6,\qquad
+ \frac{|\ddot Z|}{Z}\le8,\qquad |\dot H|\le10,\qquad |\ddot H|\le128 .
+\]
+Here $2|D|/Z\le1/\sqrt{2S}$ and the last two bounds follow by differentiating $ZH=2S$ once and twice. Also
+\[
+ \left|\frac{\partial^2}{\partial b^2}\frac{X'^2}{4X}\right|
+ =\frac{(\partial_b X'-X'\dot X/X)^2}{2X}
+ \le 44^2/2=968.
+\]
+The error of linear interpolation on a segment of length $1/G$ is bounded by the second derivative bound divided by $8G^2$. For the exact integrals the respective derivative bounds are $128,32,968$. Together with Section 7 this gives error allowances of $15,5,168$ units for $K_n$, either candidate score, and $M_2$ on a whole segment, measured from linear interpolation of computed integers.
+
+\subt{How the checker bounds each edge}
+For the linear part of $g_b$, excluding $c-M$, evaluate both endpoints with the allowances just derived. Add $15|d_n-d_n^*|$ for each mismatch term. In the tail estimate use the upper moment and the lower coefficients, rounding up after multiplication by $(m-1)/(m+1)^2$. Take the larger endpoint result. This is valid throughout the segment by linear interpolation.
+
+On prefix $00$, $M-c=(B-A)_+$. Subtract twice the score allowance from the smaller endpoint difference $B-A$ and take its positive part as a lower bound. For mixed prefixes swap $A,B$. On $11$ use the larger of the two separate lower bounds on $A,B$. Subtract this certified loss, add both penalties in (4), and check against the integer potential difference.
+
+No fixed-width overflow enters this calculation. For instance the integer numerator for $H$ is bounded by $52Q^3$, and the absolute sum for each double average after the inner floors is at most $N^2 Q^2+NQ$. Both are below $2^{60}$. Squared differences are bounded by $144Q^2$. The remaining linear operations, including the weighted tail and potentials with entries of magnitude below $10^7$, are smaller than $2^{60}$ as well.
+\page{9 \quad One exchange of optimal patterns}
+\includegraphics[width=\linewidth]{baths.png}
+
+\textbf{A.} Numerical mode integrals for $a=\kappa=\gamma=1$. The vertical line marks the switch. \textbf{B.} The first two words attain the maximum on opposite sides. The period-six comparison includes both one-site and two-site runs of equal temperatures.
+
+\subt{Root isolation}
+Write $F=B-A$. At grid indices $i\le965$ the computed integer difference for $F$ is strictly below $-10$, and at $i\ge967$ it is strictly above $10$. By the two score allowances in Section 8 these signs hold throughout all intervening segments on each side. For the two remaining segments, \texttt{switch.py} applies the higher order rule of Section 6. With $D,S,Z$ as before, the integrand for each score is $D^2/(4Z)$, of derivative
+\[
+ \frac{4D\dot D S-2\dot S D^2}{4Z^2}.
+\]
+Evaluating the difference of the derivatives over the entire interval $[965/1024,967/1024]$ gives a positive lower bound above $0.048$. Hence there is exactly one root. Sixty-four bisections with certified signs yield
+\[
+ |b_*-0.94328379892982492|<5\cdot10^{-18}.
+\]
+Alternation wins for $b<b_*$ and adjacent pairs for $b>b_*$ within the certified range.
+
+We separately compared stationary covariance solutions for finite rings against Fourier results. This checks the heat convention and the mode sum. The integer graph proof and interval estimates are what extend the result to every period. Outside these regimes it remains open whether a longer pattern can strictly outperform both.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{BLL} F. Bonetto, J. L. Lebowitz and J. Lukkarinen, \emph{Fourier's law for a harmonic crystal with self-consistent stochastic reservoirs}, \href{https://arxiv.org/abs/math-ph/0307035v1}{arXiv:math-ph/0307035v1}, Sections 2--3.
+\bibitem{KAS} N. Kalantar, B. K. Agarwalla and D. Segal, \emph{Harmonic chains and the thermal diode effect}, \href{https://arxiv.org/abs/2103.00046v1}{arXiv:2103.00046v1}, Eqs.~(3)--(4).
+\end{thebibliography}
+\endgroup
+\end{document}
